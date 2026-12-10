@@ -3,6 +3,7 @@
 // import Rellax from 'rellax';
 import ImageWithFallback from '@/app/(components)/(elements)/ImageWithFallback';
 import { Chart } from '@/app/(components)/(modules)/PieChart';
+import CrewTeamSections from '@/app/(components)/(sections)/CrewTeamSections';
 import { fetchData } from '@/core/api/api_client';
 import { apiPaths } from '@/core/api/apiConstants';
 import {
@@ -194,295 +195,21 @@ export default async function About() {
         </div>
       </section>
 
-      <section className="three_info_section">
-        <div className="crew_info_wrapper">
-          <div className="h2_wrapper">
-            <h2>MANAGEMENT &nbsp; TEAM</h2>
-          </div>
-
-          <div className="card_container">
-            {!crewDataError &&
-              crewData?.map((item, index) => {
-                if (item.team === 'management') {
-                  return (
-                    <div className="crew_card" key={index}>
-                      <div className="image_overlay_wrapper relative">
-                        <ImageWithFallback
-                          width={100}
-                          height={100}
-                          quality={75}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          src={item.image as string}
-                          alt="Crew Image"
-                        />
-                        <div className="overlay" />
-                        <div className="overlay_container">
-                          <h2 className="overlay_name">
-                            {item.fname + ' ' + item.lname}
-                          </h2>
-                          <div className="position">
-                            {parseHtml(item.description ?? '')}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="person_info">
-                        <h2 className="name">
-                          {item.fname + ' ' + item.lname}
-                        </h2>
-                      </div>
-                    </div>
-                  );
-                }
-                return null;
-              })}
-          </div>
-        </div>
-      </section>
-
-      <section className="three_info_section bg-dark">
-        <div className="crew_info_wrapper">
-          <div className="h2_wrapper">
-            <h2>TECHNICAL &nbsp; TEAM</h2>
-          </div>
-
-          <div className="card_container">
-            {!crewDataError ? (
-              crewData?.map((member, index) => {
-                if (member.team === 'technical') {
-                  return (
-                    <div className="crew_card" key={index}>
-                      <div className="image_overlay_wrapper relative">
-                        <ImageWithFallback
-                          width={100}
-                          height={100}
-                          quality={75}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          src={member.image as string}
-                          alt="Crew Image"
-                        />
-                        <div className="overlay" />
-                        <div className="overlay_container">
-                          <h2 className="overlay_name">
-                            {member.fname + ' ' + member.lname}
-                          </h2>
-                          <div className="position">
-                            {parseHtml(member.description ?? '')}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="person_info">
-                        <h2 className="name">
-                          {member.fname + ' ' + member.lname}
-                        </h2>
-                      </div>
-                    </div>
-                  );
-                }
-                return null;
-              })
-            ) : (
-              <></>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="three_info_section">
-        <div className="crew_info_wrapper">
-          <div className="h2_wrapper">
-            <h2>QUALITY &nbsp; TEAM</h2>
-          </div>
-
-          <div className="card_container">
-            {!crewDataError ? (
-              crewData?.map((member, index) => {
-                if (member.team === 'quality') {
-                  return (
-                    <div className="crew_card" key={index}>
-                      <div className="image_overlay_wrapper relative">
-                        <ImageWithFallback
-                          width={100}
-                          height={100}
-                          quality={75}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          src={member.image as string}
-                          alt="Crew Image"
-                        />
-                        <div className="overlay" />
-                        <div className="overlay_container">
-                          <h2 className="overlay_name">
-                            {member.fname + ' ' + member.lname}
-                          </h2>
-                          <div className="position">
-                            {parseHtml(member.description ?? '')}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="person_info">
-                        <h2 className="name">
-                          {member.fname + ' ' + member.lname}
-                        </h2>
-                      </div>
-                    </div>
-                  );
-                }
-                return null;
-              })
-            ) : (
-              <></>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="three_info_section bg-dark">
-        <div className="crew_info_wrapper">
-          <div className="h2_wrapper">
-            <h2>SAFETY &nbsp; TEAM</h2>
-          </div>
-
-          <div className="card_container">
-            {!crewDataError ? (
-              crewData?.map((member, index) => {
-                if (member.team === 'safety') {
-                  return (
-                    <div className="crew_card" key={index}>
-                      <div className="image_overlay_wrapper relative">
-                        <ImageWithFallback
-                          width={100}
-                          height={100}
-                          quality={75}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          src={member.image as string}
-                          alt="Crew Image"
-                        />
-                        <div className="overlay" />
-                        <div className="overlay_container">
-                          <h2 className="overlay_name">
-                            {member.fname + ' ' + member.lname}
-                          </h2>
-                          <div className="position">
-                            {parseHtml(member.description ?? '')}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="person_info">
-                        <h2 className="name">
-                          {member.fname + ' ' + member.lname}
-                        </h2>
-                      </div>
-                    </div>
-                  );
-                }
-                return null;
-              })
-            ) : (
-              <></>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {!crewDataError ? (
-        crewData?.filter((member) => member.team === 'mission').length && (
-          <section className="three_info_section">
-            <div className="crew_info_wrapper">
-              <div className="h2_wrapper">
-                <h2>
-                  CARGO &nbsp; SLING &nbsp; AND &nbsp; HUMAN &nbsp; LONGLINE
-                  &nbsp; RESCUE &nbsp; MISSION
-                </h2>
-              </div>
-
-              <div className="card_container">
-                {crewData?.map((member) => {
-                  if (member.team === 'mission') {
-                    return (
-                      <div className="crew_card" key={member.id}>
-                        <div className="image_overlay_wrapper relative">
-                          <ImageWithFallback
-                            width={100}
-                            height={100}
-                            quality={75}
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            src={member.image as string}
-                            alt="Crew Image"
-                          />
-                          <div className="overlay" />
-                          <div className="overlay_container">
-                            <h2 className="overlay_name">
-                              {member.fname + ' ' + member.lname}
-                            </h2>
-                            <div className="position">
-                              {parseHtml(member.description ?? '')}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="person_info">
-                          <h2 className="name">
-                            {member.fname + ' ' + member.lname}
-                          </h2>
-                        </div>
-                      </div>
-                    );
-                  }
-                  return null;
-                })}
-              </div>
-            </div>
-          </section>
-        )
-      ) : (
-        <></>
-      )}
-
-      <section className="three_info_section">
-        <div className="crew_info_wrapper">
-          <div className="h2_wrapper">
-            <h2>Operations</h2>
-          </div>
-
-          <div className="card_container">
-            {!crewDataError ? (
-              crewData?.map((member) => {
-                if (member.team === 'operation') {
-                  return (
-                    <div className="crew_card" key={member.id}>
-                      <div className="image_overlay_wrapper relative">
-                        <ImageWithFallback
-                          width={100}
-                          height={100}
-                          quality={75}
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          src={member.image as string}
-                          alt="Crew Image"
-                        />
-                        <div className="overlay" />
-                        <div className="overlay_container">
-                          <h2 className="overlay_name">
-                            {member.fname + ' ' + member.lname}
-                          </h2>
-                          <div className="position">
-                            {parseHtml(member.description ?? '')}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="person_info">
-                        <h2 className="name">
-                          {member.fname + ' ' + member.lname}
-                        </h2>
-                      </div>
-                    </div>
-                  );
-                }
-                return null;
-              })
-            ) : (
-              <></>
-            )}
-          </div>
-        </div>
-      </section>
+      <CrewTeamSections
+        members={crewDataError ? [] : crewData ?? []}
+        sections={[
+          { team: 'management', title: 'MANAGEMENT TEAM' },
+          { team: 'technical', title: 'TECHNICAL TEAM' },
+          { team: 'quality', title: 'QUALITY TEAM' },
+          { team: 'safety', title: 'SAFETY TEAM' },
+          { team: 'aviation-security', title: 'AVIATION SECURITY TEAM' },
+          {
+            team: 'mission',
+            title: 'CARGO SLING AND HUMAN LONGLINE RESCUE MISSION',
+          },
+          { team: 'operation', title: 'Operations' },
+        ]}
+      />
 
       <section className="mission_and_vision" id="mission&vision">
         <div className="title_wrapper">
@@ -501,7 +228,7 @@ export default async function About() {
                 <li>Work safely and efficiently</li>
                 <li>Seek constant improvement to enhance our performance</li>
                 <li>Develop innovative partnerships with our clients</li>
-                <li>Prioritize our employees’ contributions and well-being</li>
+                <li>Prioritize our employees contributions and well-being</li>
                 <li>Ensure customer satisfaction</li>
               </ul>
             </div>
