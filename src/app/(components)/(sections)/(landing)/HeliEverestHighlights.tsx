@@ -41,7 +41,7 @@ export const DateTimeMirrored = ({ fill = '#000000', ...props }: IconProps) => (
 const HIGHLIGHTS = [
   {
     title: 'EXPERIENCE IN THE INDUSTRY',
-    description: '9 YEARS',
+    description: '10 YEARS',
     icon: <Activity size="48" color="#fbc200" />,
   },
   {
